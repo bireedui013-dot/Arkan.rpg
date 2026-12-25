@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resonance: Shattered Tide — Web RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <div class="ambient-bg" aria-hidden="true"></div>
+
+    <!-- Top Navigation Bar -->
+    <header id="top-bar" class="top-bar">
+      <div class="brand">
+        <div class="brand-mark">◈</div>
+        <div>
+          <h1 id="ui-game-title" class="brand-title">RESONANCE: SHATTERED TIDE</h1>
+          <p id="ui-game-sub" class="brand-sub">Соларис-IX — WuWa Хэв Маягтай Вэб RPG</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="tablist">
+        <button class="nav-btn is-active" data-tab="hub" id="nav-hub">Тулаан</button>
+        <button class="nav-btn" data-tab="world" id="nav-world">Ертөнц & Түүх</button>
+        <button class="nav-btn" data-tab="world3d" id="nav-world3d">3D Ертөнц</button>
+        <button class="nav-btn" data-tab="resonators" id="nav-resonators">Дүрүүд</button>
+        <button class="nav-btn" data-tab="convene" id="nav-convene">Гача</button>
+        <button class="nav-btn" data-tab="squad" id="nav-squad">Баг & Echo</button>
+      </nav>
+
+      <div class="top-utilities">
+        <div class="currency-pill astrite" title="Astrite"><span class="curr-icon">✦</span><span id="res-astrite">1,920</span></div>
+        <div class="currency-pill credits" title="Shell Credits"><span class="curr-icon">◈</span><span id="res-credits">3,600</span></div>
+        <div class="currency-pill potions" title="Potions"><span class="curr-icon">⚗</span><span id="res-potions">12</span></div>
+        <button id="btn-daily" class="util-btn accent-btn">+800 ✦</button>
+        <button id="btn-bgm" class="util-btn" title="BGM">♪</button>
+        <button id="btn-mute" class="util-btn" title="SFX">🔊</button>
+        <button id="btn-lang" class="util-btn lang-btn">MN</button>
+      </div>
+    </header>
+
+    <main id="main-views" class="main-views">
+      <!-- HUB / DEPLOY VIEW -->
+      <section id="view-hub" class="view-panel is-active">
+        <div class="hub-layout">
+          <div class="hub-stages">
+            <!-- Special Modes Banner Strip -->
+            <div class="modes-strip">
+              <div class="mode-card rush">
+                <div>
+                  <div class="stage-sub" id="mode-rush-tag">TOWER OF ADVERSITY</div>
+                  <h3 id="mode-rush-title">3 Давалгаа Boss Rush</h3>
+                  <p class="muted-text" id="mode-rush-desc">3 боссыг дараалан ялж +1,600 ✦ аваарай!</p>
+                </div>
+                <button id="btn-start-rush" class="gacha-btn primary">Boss Rush →</button>
+              </div>
+              <div class="mode-card training">
+                <div>
+                  <div class="stage-sub" id="mode-train-tag">SIMULATION</div>
+                  <h3 id="mode-train-title">Бэлтгэлийн Талбар</h3>
+                  <p class="muted-text" id="mode-train-desc">DPS шалгах, Parry болон Concerto давтах горим.</p>
+                </div>
+                <button id="btn-start-training" class="gacha-btn secondary">Бэлтгэл →</button>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <h2 id="hub-stages-title">ТҮВШИН БА БОСС ТУЛААН</h2>
+              <span id="hub-controls-tip" class="controls-pill"></span>
+            </div>
+            <div id="stages-grid" class="stages-grid"></div>
+          </div>
+
+          <aside class="hub-sidebar">
+            <div class="glass-card squad-summary-card">
+              <div class="card-head">
+                <h3 id="hub-squad-title">Идэвхтэй 3 Дүрийн Баг</h3>
+                <button id="btn-goto-squad" class="mini-link">Засах →</button>
+              </div>
+              <p id="hub-squad-hint" class="muted-text"></p>
+              <div id="hub-squad-list" class="hub-squad-list"></div>
+            </div>
+
+            <div class="glass-card echo-summary-card">
+              <div class="card-head">
+                <h3 id="hub-echo-title">Идэвхтэй Цуурай (Echo [Q])</h3>
+              </div>
+              <div id="hub-echo-box"></div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-head">
+                <h3 id="hub-missions-title">Өдрийн Даалгавар</h3>
+              </div>
+              <div id="hub-missions-box" class="missions-list"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- WORLD MAP & STORY LORE VIEW -->
+      <section id="view-world" class="view-panel">
+        <div class="world-layout">
+          <div class="glass-card world-map-card">
+            <div class="section-head">
+              <h2 id="world-map-title">СОЛАРИС-IX — ГАЗРЫН ЗУРАГ БА ЕРТӨНЦ</h2>
+              <span class="controls-pill" id="world-map-hint">Бүс нутаг дээр дарж түүх унших эсвэл Эргүүл хийнэ үү</span>
+            </div>
+            <div id="world-map-board" class="world-map-board">
+              <svg class="world-ley-lines" viewBox="0 0 1000 520" preserveAspectRatio="none">
+                <path d="M180,343 L370,234 L560,135 L740,260 L860,385" fill="none" stroke="rgba(76,227,255,0.4)" stroke-width="3" stroke-dasharray="10 8" />
+              </svg>
+              <div id="world-nodes" class="world-nodes"></div>
+            </div>
+          </div>
+
+          <aside id="world-detail-box" class="glass-card world-detail-box"></aside>
+        </div>
+      </section>
+
+      <!-- RESONATORS & ARMORY VIEW -->
+      <section id="view-resonators" class="view-panel">
+        <div class="resonator-layout">
+          <div id="resonator-roster" class="resonator-roster"></div>
+          <div id="resonator-detail" class="resonator-detail glass-card"></div>
+        </div>
+      </section>
+
+      <!-- CONVENE (GACHA) VIEW -->
+      <section id="view-convene" class="view-panel">
+        <div class="convene-banner-tabs" id="convene-banner-tabs"></div>
+        <div class="convene-stage glass-card">
+          <div class="convene-bg-overlay"></div>
+          <div class="convene-content">
+            <div class="convene-hero-showcase">
+              <div class="convene-badge" id="convene-badge">RATE UP • 5★ FEATURED</div>
+              <img id="convene-featured-img" src="./assets/hero_nyx.png" alt="Featured" class="convene-featured-art" />
+            </div>
+            <div class="convene-info">
+              <h2 id="convene-banner-title">Онцлох 5★</h2>
+              <p id="convene-banner-desc" class="convene-desc"></p>
+              <div class="pity-box">
+                <div class="pity-row">
+                  <span id="convene-pity-label">5★ Баталгаа хүртэл</span>
+                  <strong id="convene-pity-val">0 / 20</strong>
+                </div>
+                <div class="pity-track">
+                  <div id="convene-pity-fill" class="pity-fill"></div>
+                </div>
+              </div>
+              <div class="convene-actions">
+                <button id="btn-pull-1" class="gacha-btn secondary">1 Удаа Татах (160 ✦)</button>
+                <button id="btn-pull-10" class="gacha-btn primary">10 Удаа Татах (1,600 ✦)</button>
+              </div>
+              <div id="convene-history" class="convene-history"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SQUAD BUILDER & ECHOES VIEW -->
+      <section id="view-squad" class="view-panel">
+        <div class="squad-builder-layout">
+          <div class="glass-card">
+            <h2 id="squad-builder-heading">Багийн Бүрэлдэхүүн (3 Дүр Сонгох)</h2>
+            <p id="squad-builder-sub" class="muted-text"></p>
+            <div id="squad-active-slots" class="squad-active-slots"></div>
+            <div id="squad-pick-grid" class="squad-pick-grid"></div>
+          </div>
+          <div class="glass-card">
+            <h2 id="echo-vault-heading">Цуурай (Echo) Сонголт</h2>
+            <div id="echo-vault-grid" class="echo-vault-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FULLSCREEN 3D OPEN-WORLD MODE -->
+    <section id="view-world3d" class="world3d-view">
+      <div class="world3d-hud-top">
+        <button id="btn-exit-3d" class="retreat-btn">← Гарах</button>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;max-width:520px;">
+          <div class="world3d-title-pill">
+            <span id="w3d-title">СОЛАРИС-IX — 3D OPEN FIELD</span>
+            <span id="w3d-stats" class="w3d-stats">✦ 0 • ⚔ 0</span>
+          </div>
+          <div id="w3d-boss-hud" class="boss-hud" style="width:100%;display:none;">
+            <div class="boss-hud-header">
+              <span id="w3d-boss-name" class="boss-name">3D COLOSSUS</span>
+              <span id="w3d-boss-sub" class="boss-title">World Boss</span>
+            </div>
+            <div class="boss-hp-track">
+              <div id="w3d-boss-hp" class="boss-hp-fill"></div>
+              <span id="w3d-boss-hp-txt" class="boss-hp-text">5000 / 5000</span>
+            </div>
+            <div class="boss-vib-track"><div id="w3d-boss-vib" class="boss-vib-fill"></div></div>
+          </div>
+        </div>
+        <div class="combat-key-hint" id="w3d-controls">WASD • Space үсрэх • Shift булт • J/E/R тулаан • 1/2/3 дүр солих</div>
+      </div>
+      <div id="world3d-mount" class="world3d-mount"></div>
+      <div id="w3d-dmg-layer" class="w3d-dmg-layer"></div>
+      <div class="world3d-hud-bottom">
+        <div class="w3d-status-col">
+          <div class="w3d-char-badge">
+            <img id="w3d-char-img" src="./assets/hero_lyra.png" alt="" />
+            <div style="flex:1;min-width:170px;">
+              <strong id="w3d-char-name">Лира</strong>
+              <div class="bar-track" style="margin:4px 0;"><div id="w3d-hp-fill" class="bar-fill hp-fill" style="width:100%;"></div></div>
+              <div style="display:flex;gap:6px;">
+                <div class="bar-track" style="height:7px;"><div id="w3d-en-fill" class="bar-fill energy-fill" style="width:40%;"></div></div>
+                <div class="bar-track" style="height:7px;"><div id="w3d-con-fill" class="bar-fill concerto-fill" style="width:30%;"></div></div>
+              </div>
+              <div id="w3d-prompt" class="muted-text" style="font-size:11px;margin-top:3px;">Хойд талд 3D Босс хүлээж байна!</div>
+            </div>
+          </div>
+        </div>
+        <div class="w3d-actions">
+          <label class="act-btn dodge" style="cursor:pointer;">
+            <span class="act-icon">📂</span>
+            <span class="act-label">.GLB Дүр</span>
+            <input id="input-3d-glb" type="file" accept=".glb,.gltf" style="display:none;" />
+          </label>
+          <button id="btn-3d-attack" class="act-btn basic"><span class="act-icon">⚔</span><span class="act-label">Цохих [J]</span></button>
+          <button id="btn-3d-skill" class="act-btn skill"><span class="cd-badge"></span><span class="act-icon">✦</span><span class="act-label">Skill [E]</span></button>
+          <button id="btn-3d-ult" class="act-btn ult"><span class="act-icon">❖</span><span class="act-label">Ult [R]</span></button>
+          <button id="btn-3d-dodge" class="act-btn dodge"><span class="act-icon">💨</span><span class="act-label">Булт [Shift]</span></button>
+          <button id="btn-3d-jump" class="act-btn dodge"><span class="act-icon">⬆</span><span class="act-label">Үсрэх [Space]</span></button>
+        </div>
+        <div id="w3d-squad-bar" class="combat-squad-bar" style="pointer-events:auto;min-width:220px;"></div>
+      </div>
+    </section>
+
+    <!-- FULLSCREEN COMBAT ARENA -->
+    <section id="view-combat" class="combat-view">
+      <div class="combat-top-hud">
+        <div class="combat-top-left">
+          <button id="btn-retreat" class="retreat-btn">← Гарах</button>
+          <div id="combat-buffs" class="combat-buffs"></div>
+        </div>
+
+        <div class="boss-hud">
+          <div class="boss-hud-header">
+            <span id="boss-hud-name" class="boss-name">Boss</span>
+            <span id="boss-hud-title" class="boss-title">Title</span>
+          </div>
+          <div class="boss-hp-track">
+            <div id="boss-hp-fill" class="boss-hp-fill"></div>
+            <span id="boss-hp-text" class="boss-hp-text">0 / 0</span>
+          </div>
+          <div class="boss-vib-track" title="Vibration Strength (Stagger)">
+            <div id="boss-vib-fill" class="boss-vib-fill"></div>
+          </div>
+        </div>
+
+        <div class="combat-top-right">
+          <div id="combat-combo-box" class="combat-combo-box"></div>
+          <span class="combat-key-hint">A/D • J • E • R • SPACE • 1/2/3 • Q</span>
+        </div>
+      </div>
+
+      <div id="arena-stage" class="arena-stage">
+        <img src="./assets/bg_arena.jpg" alt="Battlefield" class="arena-bg-img" />
+        <div class="arena-vignette"></div>
+
+        <div id="arena-player-wrap" class="fighter-wrap player-wrap">
+          <div id="arena-player-aura" class="fighter-aura"></div>
+          <img id="arena-player-img" src="./assets/hero_lyra.png" alt="Player" class="fighter-img" />
+          <div class="ground-shadow"></div>
+        </div>
+
+        <div id="arena-boss-wrap" class="fighter-wrap boss-wrap">
+          <div id="arena-boss-aura" class="fighter-aura boss-aura"></div>
+          <img id="arena-boss-img" src="./assets/boss_sentinel.png" alt="Boss" class="fighter-img boss-img" />
+          <div class="ground-shadow boss-shadow"></div>
+        </div>
+
+        <canvas id="combat-canvas" class="combat-canvas"></canvas>
+
+        <div id="combat-callout" class="combat-callout">
+          <img class="callout-img" src="./assets/hero_lyra.png" alt="" />
+          <div class="callout-text">
+            <div class="callout-title">RESONANCE LIBERATION</div>
+            <div class="callout-sub">Lyra</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="combat-bottom-hud">
+        <div class="player-status-box">
+          <div class="status-row">
+            <span class="status-label">HP</span>
+            <div class="bar-track hp-track">
+              <div id="player-hp-fill" class="bar-fill hp-fill"></div>
+              <div id="player-shield-fill" class="bar-fill shield-fill"></div>
+              <span id="player-hp-text" class="bar-val">1650 / 1650</span>
+            </div>
+          </div>
+          <div class="status-dual">
+            <div class="status-mini">
+              <span class="status-label">ENERGY</span>
+              <div class="bar-track"><div id="player-energy-fill" class="bar-fill energy-fill"></div></div>
+            </div>
+            <div class="status-mini">
+              <span class="status-label">STAMINA</span>
+              <div class="bar-track"><div id="player-stamina-fill" class="bar-fill stam-fill"></div></div>
+            </div>
+          </div>
+          <div class="status-row concerto-row">
+            <span class="status-label">CONCERTO</span>
+            <div class="bar-track">
+              <div id="player-concerto-fill" class="bar-fill concerto-fill"></div>
+              <span id="player-concerto-text" class="bar-val">35%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="combat-action-deck">
+          <button id="btn-act-attack" class="act-btn basic">
+            <span class="act-icon">⚔</span>
+            <span class="act-label" data-i18n="basicBtn">Цохилт [J]</span>
+          </button>
+          <button id="btn-act-skill" class="act-btn skill">
+            <span class="cd-badge"></span>
+            <span class="act-icon">✦</span>
+            <span class="act-label" data-i18n="skillBtn">Ур чадвар [E]</span>
+          </button>
+          <button id="btn-act-ult" class="act-btn ult">
+            <span class="act-icon">❖</span>
+            <span class="act-label" data-i18n="ultBtn">Ультимейт [R]</span>
+          </button>
+          <button id="btn-act-dodge" class="act-btn dodge">
+            <span class="act-icon">💨</span>
+            <span class="act-label" data-i18n="dodgeBtn">Бултах [Space]</span>
+          </button>
+          <button id="btn-act-echo" class="act-btn echo">
+            <span class="cd-badge"></span>
+            <span class="act-icon">👁</span>
+            <span class="act-label" data-i18n="echoBtn">Echo [Q]</span>
+          </button>
+        </div>
+
+        <div id="combat-squad-bar" class="combat-squad-bar"></div>
+      </div>
+
+      <div id="combat-result-modal" class="modal-overlay">
+        <div class="modal-card result-card">
+          <h2 id="result-title">ЯЛАЛТ!</h2>
+          <div id="result-body" class="result-body"></div>
+          <div class="result-actions">
+            <button id="btn-result-retry" class="gacha-btn secondary">Дахин Оролдох</button>
+            <button id="btn-result-hub" class="gacha-btn primary">Төв рүү Буцах</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY CUTSCENE MODAL -->
+    <div id="story-modal" class="modal-overlay">
+      <div class="modal-card story-card">
+        <div class="story-header">
+          <span id="story-region-title" class="stage-sub">STORY CHAPTER</span>
+          <button id="btn-close-story" class="mini-link">✕</button>
+        </div>
+        <div class="story-dialogue-box">
+          <img id="story-speaker-img" src="./assets/hero_lyra.png" alt="" class="story-portrait" />
+          <div class="story-text-col">
+            <h3 id="story-speaker-name">Лира</h3>
+            <p id="story-dialogue-text"></p>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button id="btn-story-next" class="gacha-btn primary">Дараагийнх →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GACHA REVEAL MODAL -->
+    <div id="gacha-modal" class="modal-overlay">
+      <div class="modal-card gacha-reveal-card">
+        <div class="gacha-flash-banner" id="gacha-flash-banner">✦ RESONANCE CONVENED ✦</div>
+        <div id="gacha-results-grid" class="gacha-results-grid"></div>
+        <button id="btn-close-gacha" class="gacha-btn primary">Хаах / Үргэлжлүүлэх</button>
+      </div>
+    </div>
+
+    <div id="toast-box" class="toast-box"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/state.js"></script>
+  <script src="./js/combat.js"></script>
+  <script src="./js/world3d.js"></script>
+  <script src="./js/ui.js"></script>
+</body>
+</html>
